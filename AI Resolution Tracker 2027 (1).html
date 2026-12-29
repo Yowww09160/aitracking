@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resolution Tracker 2027</title>
+  <!-- Google Font: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'flicker': 'flicker 1.8s ease-in-out infinite alternate',
+            'pulse-glow': 'pulseGlow 2.4s ease-in-out infinite',
+            'rainbow-shift': 'rainbowShift 3s linear infinite',
+            'float': 'float 3s ease-in-out infinite',
+          },
+          keyframes: {
+            flicker: {
+              '0%': { transform: 'scale(1) rotate(-1deg)' },
+              '50%': { transform: 'scale(1.06) rotate(1.5deg)' },
+              '100%': { transform: 'scale(0.98) rotate(-1deg)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.65', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.12)' },
+            },
+            rainbowShift: {
+              '0%': { filter: 'hue-rotate(0deg)' },
+              '100%': { filter: 'hue-rotate(360deg)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Kustomisasi scrollbar halus */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.65); }
+
+    /* Transisi lembut untuk tema */
+    body, .theme-transition {
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Animasi api streak */
+    .flame-svg {
+      transform-origin: center bottom;
+      animation: flicker 1.6s ease-in-out infinite alternate;
+    }
+
+    /* Efek khusus untuk streak tertinggi (364 hari / tamat) - tidak ada preview di UI utama */
+    .flame-rainbow-celebration {
+      animation: flicker 1.2s ease-in-out infinite alternate, rainbowShift 2.8s linear infinite;
+    }
+
+    /* Efek modal masuk */
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop {
+      animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Toast notifikasi */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-in {
+      animation: toastIn 0.25s ease forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased selection:bg-indigo-500/20 selection:text-indigo-600 dark:selection:text-indigo-300">
+
+  <!-- Background Dekoratif Halus -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-indigo-400/10 dark:bg-indigo-600/15 blur-3xl"></div>
+    <div class="absolute top-1/3 -left-32 w-96 h-96 rounded-full bg-emerald-400/10 dark:bg-emerald-600/10 blur-3xl"></div>
+    <div class="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-amber-400/10 dark:bg-amber-600/10 blur-3xl"></div>
+  </div>
+
+  <!-- Kontainer Utama -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- 1. HEADER & PERSONALISASI -->
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
+      <div class="flex-1 min-w-0">
+        <!-- Badge & Sapaan Personal -->
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+            </svg>
+            AI Resolution Tracker 2027
+          </span>
+
+          <!-- Tombol Edit Nama Pengguna -->
+          <button
+            id="btnEditName"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm theme-transition"
+            title="Klik untuk mengubah nama Anda"
+          >
+            <span id="greetingText">Halo, Pejuang 2027!</span>
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Judul Resolusi Editable -->
+        <div class="group flex items-center gap-2">
+          <h1
+            id="resolutionTitle"
+            contenteditable="true"
+            spellcheck="false"
+            class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white outline-none rounded-lg px-1.5 -mx-1.5 py-0.5 border border-transparent hover:border-slate-300 dark:hover:border-slate-700 focus:border-indigo-500 focus:bg-white/80 dark:focus:bg-slate-900/80 transition"
+            title="Klik untuk mengubah judul resolusi Anda"
+          >Resolusi Terbaikku 2027</h1>
+          <svg class="w-4 h-4 text-slate-400 opacity-0 group-hover:opacity-100 transition shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
+          </svg>
+        </div>
+        <p id="todayDateText" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+          Memuat tanggal hari ini...
+        </p>
+      </div>
+
+      <!-- Tombol Aksi Header -->
+      <div class="flex items-center gap-2.5 self-start sm:self-center">
+        <!-- Toggle Tema Cerah / Gelap -->
+        <button
+          id="themeToggle"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium theme-transition"
+          aria-label="Ubah Tema Tampilan"
+        >
+          <!-- Ikon Matahari (tampil di dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 text-amber-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+          </svg>
+          <!-- Ikon Bulan (tampil di light mode) -->
+          <svg id="moonIcon" class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>
+          </svg>
+          <span id="themeLabel" class="hidden sm:inline">Gelap</span>
+        </button>
+
+        <!-- Tombol Tambah Kegiatan -->
+        <button
+          id="btnOpenAddModal"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-sm font-semibold shadow-md shadow-indigo-500/20 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+          </svg>
+          <span>Tambah Kegiatan</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. DASHBOARD: AI STREAK & PROGRES HARIAN (TANPA PREVIEW WARNA API) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 mb-7">
+      <!-- Kartu Utama AI Streak -->
+      <div class="lg:col-span-5 relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 theme-transition">
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">AI Streak</p>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="streakCount" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">0</span>
+              <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">hari</span>
+            </div>
+            <p id="streakStatusText" class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 mt-2">
+              Selesaikan semua kegiatan hari ini untuk menyalakan streak!
+            </p>
+          </div>
+
+          <!-- Wadah Api Streak SVG (Warna diperbarui otomatis oleh JS tanpa preview) -->
+          <div class="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center shrink-0">
+            <div id="flameGlow" class="absolute inset-2 rounded-full blur-xl opacity-40 animate-pulse-glow"></div>
+            <svg id="streakFlameSvg" class="relative w-16 h-16 sm:w-20 sm:h-20 flame-svg drop-shadow-md" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs id="flameDefs">
+                <linearGradient id="flameGrad" x1="32" y1="60" x2="32" y2="6" gradientUnits="userSpaceOnUse">
+                  <stop id="flameStop1" offset="0%" stop-color="#94a3b8"/>
+                  <stop id="flameStop2" offset="100%" stop-color="#cbd5e1"/>
+                </linearGradient>
+              </defs>
+              <!-- Api Utama -->
+              <path
+                d="M32 6C32 6 44 17.5 46.5 29C47.7 34.4 45.8 39.2 44 42C44 42 46 37.5 45 33.5C48.5 36.5 50 41.2 49.2 45.8C47.5 54.4 40.5 59 32 59C23.5 59 16.5 54.4 14.8 45.8C13.8 40.5 16.2 35.2 20 31.5C19.5 35.5 21 38.8 21 38.8C19.5 33 21.5 25.5 26 19.5C29.3 15.1 32 6 32 6Z"
+                fill="url(#flameGrad)"
+              />
+              <!-- Inti Api -->
+              <path
+                id="flameCore"
+                d="M32 28C32 28 39.5 35.5 39.5 43.5C39.5 48.2 36.2 52 32 52C27.8 52 24.5 48.2 24.5 43.5C24.5 39.2 27.5 34.8 32 28Z"
+                fill="rgba(255,255,255,0.65)"
+              />
+            </svg>
+          </div>
+        </div>
+        <!-- Info kecil otomatis tanpa membocorkan warna api -->
+        <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <span>Update otomatis setiap hari</span>
+          <span id="streakBadgeToday" class="font-semibold text-slate-600 dark:text-slate-300">Belum tercapai hari ini</span>
+        </div>
+      </div>
+
+      <!-- Kartu Progres Harian & AI Coach Insight -->
+      <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 flex flex-col justify-between theme-transition">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Progres Hari Ini</p>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+                <span id="completedTodayCount">0</span> dari <span id="totalTodayCount">0</span> kegiatan selesai
+              </h2>
+            </div>
+            <span id="progressPercentText" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">0%</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-3.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div
+              id="progressBarFill"
+              class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500 rounded-full transition-all duration-500 ease-out"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Kotak Pesan AI Coach -->
+        <div class="mt-5 p-3.5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">AI Coach Insight</p>
+            <p id="aiInsightText" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 mt-0.5 leading-relaxed">
+              Selamat datang! Mari mulai hari ini dengan langkah kecil yang konsisten.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FILTER HARI & KATEGORI -->
+    <section class="mb-5 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Filter Hari -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" id="dayFilterBar">
+          <!-- Dirender oleh JS -->
+        </div>
+      </div>
+
+      <!-- Filter Kategori -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1" id="categoryFilterBar">
+        <!-- Dirender oleh JS -->
+      </div>
+    </section>
+
+    <!-- 4. DAFTAR KEGIATAN DAILY -->
+    <main>
+      <div id="activitiesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Kartu kegiatan dirender secara dinamis oleh JS -->
+      </div>
+
+      <!-- State Kosong -->
+      <div id="emptyState" class="hidden text-center py-14 px-4 rounded-3xl bg-white/70 dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-700">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 flex items-center justify-center mb-3">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-bold text-slate-800 dark:text-slate-100">Belum ada kegiatan pada filter ini</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
+          Tambahkan kegiatan harian yang mendekatkanmu pada resolusi 2027, atau ubah filter hari dan kategori di atas.
+        </p>
+        <button
+          type="button"
+          onclick="openActivityModal()"
+          class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition"
+        >
+          + Tambah Kegiatan Sekarang
+        </button>
+      </div>
+    </main>
+
+    <!-- Footer Kecil -->
+    <footer class="mt-10 pt-5 border-t border-slate-200/80 dark:border-slate-800/80 text-center text-xs text-slate-500 dark:text-slate-400">
+      Data tersimpan otomatis di browser Anda (`localStorage`). Tetap konsisten menjalani resolusi 2027!
+    </footer>
+  </div>
+
+  <!-- MODAL: TAMBAH / EDIT KEGIATAN -->
+  <div id="activityModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl modal-pop">
+      <div class="sticky top-0 bg-white dark:bg-slate-900 z-10 flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800">
+        <h3 id="modalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Tambah Kegiatan Resolusi</h3>
+        <button id="btnCloseActivityModal" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="activityForm" class="p-6 space-y-4">
+        <input type="hidden" id="editActivityId" />
+
+        <!-- Nama Kegiatan -->
+        <div>
+          <label for="inputName" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Nama Kegiatan *</label>
+          <input
+            id="inputName"
+            type="text"
+            required
+            placeholder="Contoh: Sholat 5 Waktu, Olahraga Pagi, Membaca Buku"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm"
+          />
+        </div>
+
+        <!-- Kuantitas & Target Akhir Tahun -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="inputQuantity" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Kuantitas / Seberapa Banyak *</label>
+            <input
+              id="inputQuantity"
+              type="text"
+              required
+              placeholder="Contoh: 5 waktu / 30 menit"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm"
+            />
+          </div>
+          <div>
+            <label for="inputTarget" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Target Akhir Tahun *</label>
+            <input
+              id="inputTarget"
+              type="text"
+              required
+              placeholder="Contoh: 365 hari rutin / 12 buku"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm"
+            />
+          </div>
+        </div>
+
+        <!-- Kategori Kegiatan -->
+        <div>
+          <label for="inputCategory" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Kategori Kegiatan *</label>
+          <select
+            id="inputCategory"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm"
+          >
+            <option value="Ibadah">🌙 Ibadah</option>
+            <option value="Kesehatan">💪 Kesehatan</option>
+            <option value="Belajar">📚 Belajar</option>
+            <option value="Produktivitas">⚡ Produktivitas</option>
+            <option value="Keuangan">💰 Keuangan</option>
+            <option value="Hobi">🎨 Hobi</option>
+            <option value="Lainnya">✨ Lainnya</option>
+          </select>
+        </div>
+
+        <!-- Pilihan Hari Aktif -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200">Hari Pelaksanaan *</label>
+            <button
+              id="btnSelectAllDays"
+              type="button"
+              class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+            >
+              Pilih Setiap Hari
+            </button>
+          </div>
+          <div id="daysCheckboxContainer" class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+            <!-- Tombol hari dirender oleh JS -->
+          </div>
+          <p id="daysErrorMsg" class="text-xs text-rose-500 mt-1 hidden">Pilih minimal satu hari pelaksanaan.</p>
+        </div>
+
+        <!-- Warna Tema UI Kegiatan -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-2">Warna Tema UI Kegiatan</label>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div id="colorSwatches" class="flex flex-wrap items-center gap-2">
+              <!-- Palet warna cepat dirender oleh JS -->
+            </div>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer text-xs font-medium">
+              <input id="inputColorPicker" type="color" value="#10b981" class="w-5 h-5 rounded cursor-pointer border-0 bg-transparent p-0" />
+              <span>Kustom</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Tombol Simpan -->
+        <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-slate-100 dark:border-slate-800">
+          <button
+            id="btnCancelActivity"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold transition"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-500/20 transition"
+          >
+            Simpan Kegiatan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: UBAH NAMA PENGGUNA -->
+  <div id="nameModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 modal-pop">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Siapa Nama Kamu?</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Nama ini akan ditampilkan sebagai sapaan personal di bagian atas.</p>
+      <form id="nameForm" class="space-y-4">
+        <input
+          id="inputUserName"
+          type="text"
+          maxlength="32"
+          required
+          placeholder="Masukkan nama Anda"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none text-sm"
+        />
+        <div class="flex justify-end gap-2">
+          <button id="btnCancelName" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm font-semibold">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PERAYAAN AKHIR TAHUN 2027 (HANYA MUNCUL OTOMATIS SAAT STREAK >= 364, TANPA PREVIEW) -->
+  <div id="celebrationModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md overflow-hidden">
+    <canvas id="fireworksCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+    <div class="relative z-10 max-w-xl w-full rounded-3xl bg-white/10 dark:bg-slate-900/70 backdrop-blur-xl border border-white/20 p-7 sm:p-10 text-center text-white shadow-2xl modal-pop">
+      <!-- Api Streak Pelangi Raksasa -->
+      <div class="relative w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-5 flex items-center justify-center animate-float">
+        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-pink-500 via-yellow-400 to-cyan-400 blur-2xl opacity-70 animate-pulse-glow"></div>
+        <svg class="relative w-28 h-28 sm:w-36 sm:h-36 flame-rainbow-celebration drop-shadow-[0_0_25px_rgba(255,255,255,0.6)]" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="rainbowFlameGrad" x1="0" y1="64" x2="64" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff2e63"/>
+              <stop offset="25%" stop-color="#ff9a00"/>
+              <stop offset="50%" stop-color="#ffe600"/>
+              <stop offset="75%" stop-color="#00f5a0"/>
+              <stop offset="100%" stop-color="#00d9f5"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 4C32 4 45 16.5 47.5 29C48.8 34.8 46.8 39.8 44.8 42.8C44.8 42.8 47 38 45.8 33.8C49.5 37 51.2 42 50.2 46.8C48.5 55.8 41 60.5 32 60.5C23 60.5 15.5 55.8 13.8 46.8C12.8 41.2 15.2 35.6 19.2 31.8C18.7 36 20.4 39.5 20.4 39.5C18.8 33.3 20.9 25.5 25.6 19C29.2 14.2 32 4 32 4Z" fill="url(#rainbowFlameGrad)"/>
+          <path d="M32 27C32 27 40 35 40 43.5C40 48.5 36.4 52.5 32 52.5C27.6 52.5 24 48.5 24 43.5C24 39 27.2 34.3 32 27Z" fill="rgba(255,255,255,0.85)"/>
+        </svg>
+      </div>
+
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-gradient-to-r from-amber-400 via-pink-500 to-cyan-400 text-slate-950 mb-3">
+        Resolusi 2027 Tuntas!
+      </span>
+      <h2 id="celebrationHeadline" class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 bg-gradient-to-r from-amber-200 via-pink-200 to-cyan-200 bg-clip-text text-transparent">
+        Selamat, Pejuang 2027!
+      </h2>
+      <p id="celebrationMessage" class="text-sm sm:text-base text-slate-100/90 leading-relaxed mb-6">
+        Luar biasa! Kamu telah menamatkan perjuangan resolusi tahun 2027 dengan penuh konsistensi dan dedikasi.
+      </p>
+      <button
+        id="btnCloseCelebration"
+        type="button"
+        class="px-6 py-3 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 font-bold text-sm shadow-xl transition"
+      >
+        Terima Kasih & Lanjutkan
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================
+    // KONFIGURASI & DATA DEFAULT
+    // =========================================================
+    const STORAGE_KEY = 'ai_resolution_tracker_2027_v1';
+
+    const DAYS_LIST = [
+      { id: 1, short: 'Sen', full: 'Senin' },
+      { id: 2, short: 'Sel', full: 'Selasa' },
+      { id: 3, short: 'Rab', full: 'Rabu' },
+      { id: 4, short: 'Kam', full: 'Kamis' },
+      { id: 5, short: 'Jum', full: 'Jumat' },
+      { id: 6, short: 'Sab', full: 'Sabtu' },
+      { id: 0, short: 'Min', full: 'Minggu' },
+    ];
+
+    const CATEGORY_META = {
+      'Ibadah': { icon: '🌙', badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300' },
+      'Kesehatan': { icon: '💪', badge: 'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-300' },
+      'Belajar': { icon: '📚', badge: 'bg-blue-100 text-blue-800 dark:bg-blue-500/20 dark:text-blue-300' },
+      'Produktivitas': { icon: '⚡', badge: 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300' },
+      'Keuangan': { icon: '💰', badge: 'bg-teal-100 text-teal-800 dark:bg-teal-500/20 dark:text-teal-300' },
+      'Hobi': { icon: '🎨', badge: 'bg-purple-100 text-purple-800 dark:bg-purple-500/20 dark:text-purple-300' },
+      'Lainnya': { icon: '✨', badge: 'bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-200' },
+    };
+
+    const PRESET_COLORS = [
+      '#10b981', // Emerald
+      '#6366f1', // Indigo
+      '#ef4444', // Rose
+      '#f59e0b', // Amber
+      '#3b82f6', // Blue
+      '#a855f7', // Purple
+      '#ec4899', // Pink
+      '#14b8a6', // Teal
+    ];
+
+    function getTodayDateStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTodayDayId() {
+      return new Date().getDay(); // 0=Minggu, 1=Senin, ..., 6=Sabtu
+    }
+
+    function formatIndonesianDate() {
+      return new Date().toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      });
+    }
+
+    const DEFAULT_STATE = {
+      userName: 'Pejuang 2027',
+      resolutionTitle: 'Resolusi Terbaikku 2027',
+      theme: 'light',
+      streak: 0,
+      lastStreakDate: null,
+      celebrationShown: false,
+      activities: [
+        {
+          id: 'act-ibadah-1',
+          name: 'Sholat 5 Waktu / Ibadah Harian',
+          quantity: '5 waktu tepat waktu',
+          days: [0, 1, 2, 3, 4, 5, 6],
+          target: '365 hari istiqomah di 2027',
+          category: 'Ibadah',
+          color: '#10b981',
+        },
+        {
+          id: 'act-ibadah-2',
+          name: 'Tilawah / Dzikir & Doa Pagi',
+          quantity: '15 menit',
+          days: [0, 1, 2, 3, 4, 5, 6],
+          target: 'Hati lebih tenang setiap hari',
+          category: 'Ibadah',
+          color: '#14b8a6',
+        },
+        {
+          id: 'act-sehat-1',
+          name: 'Olahraga Ringan / Jalan Kaki',
+          quantity: '30 menit',
+          days: [1, 3, 5, 6],
+          target: 'Tubuh lebih bugar & berat ideal',
+          category: 'Kesehatan',
+          color: '#ef4444',
+        },
+        {
+          id: 'act-belajar-1',
+          name: 'Membaca Buku / Belajar Skill Baru',
+          quantity: '20 halaman / 30 menit',
+          days: [1, 2, 3, 4, 5],
+          target: '12 buku selesai di tahun 2027',
+          category: 'Belajar',
+          color: '#3b82f6',
+        },
+      ],
+      // Menyimpan status selesai per tanggal: { "2026-12-29": ["act-ibadah-1", ...] }
+      completions: {},
+    };
+
+    // =========================================================
+    // STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================
+    let state = loadState();
+    let activeDayFilter = 'today'; // 'today' atau 0..6
+    let activeCategoryFilter = 'Semua';
+    let selectedModalDays = [0, 1, 2, 3, 4, 5, 6];
+    let selectedModalColor = '#10b981';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          completions: parsed.completions || {},
+          activities: Array.isArray(parsed.activities) ? parsed.activities : DEFAULT_STATE.activities,
+        };
+      } catch (err) {
+        console.error('Gagal memuat state:', err);
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Gagal menyimpan state:', err);
+      }
+    }
+
+    // =========================================================
+    // TEMA CERAH / GELAP
+    // =========================================================
+    function applyTheme() {
+      const root = document.documentElement;
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      if (state.theme === 'dark') {
+        root.classList.add('dark');
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+        themeLabel.textContent = 'Cerah';
+      } else {
+        root.classList.remove('dark');
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+        themeLabel.textContent = 'Gelap';
+      }
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    });
+
+    // =========================================================
+    // LOGIKA AI STREAK & WARNA API OTOMATIS (RAHASIA / TANPA PREVIEW)
+    // =========================================================
+    function getStreakFlameVisual(streakDays) {
+      // Tidak menampilkan preview/legenda di UI. Warna hanya diterapkan berdasarkan pencapaian nyata.
+      if (streakDays <= 0) {
+        return { stop1: '#94a3b8', stop2: '#cbd5e1', glow: '#94a3b8', rainbow: false };
+      } else if (streakDays <= 2) {
+        // Hari 1–2: Oranye
+        return { stop1: '#ea580c', stop2: '#ff7a00', glow: '#ff7a00', rainbow: false };
+      } else if (streakDays <= 9) {
+        // Hari 3–9: Merah
+        return { stop1: '#b91c1c', stop2: '#ef4444', glow: '#ef4444', rainbow: false };
+      } else if (streakDays <= 49) {
+        // Hari 10–49: Ungu
+        return { stop1: '#6b21a8', stop2: '#9333ea', glow: '#9333ea', rainbow: false };
+      } else if (streakDays <= 99) {
+        // Hari 50–99: Biru
+        return { stop1: '#1d4ed8', stop2: '#2563eb', glow: '#2563eb', rainbow: false };
+      } else if (streakDays <= 199) {
+        // Hari 100–199: Hijau
+        return { stop1: '#047857', stop2: '#10b981', glow: '#10b981', rainbow: false };
+      } else if (streakDays <= 363) {
+        // Hari 200–363: Gradasi Ungu ke Biru
+        return { stop1: '#7e22ce', stop2: '#2563eb', glow: '#6366f1', rainbow: false };
+      } else {
+        // Hari 364+: Pelangi Spesial
+        return { stop1: '#ff2e63', stop2: '#00d9f5', glow: '#f472b6', rainbow: true };
+      }
+    }
+
+    function getTodayActivities() {
+      const todayId = getTodayDayId();
+      return state.activities.filter(act => act.days.includes(todayId));
+    }
+
+    function getCompletedIdsToday() {
+      const todayStr = getTodayDateStr();
+      if (!Array.isArray(state.completions[todayStr])) {
+        state.completions[todayStr] = [];
+      }
+      return state.completions[todayStr];
+    }
+
+    function checkAndUpdateStreak() {
+      const todayStr = getTodayDateStr();
+      const todayActivities = getTodayActivities();
+      if (todayActivities.length === 0) return;
+
+      const completedToday = getCompletedIdsToday();
+      const allDone = todayActivities.every(act => completedToday.includes(act.id));
+
+      if (allDone && state.lastStreakDate !== todayStr) {
+        state.streak += 1;
+        state.lastStreakDate = todayStr;
+        saveState();
+        showToast(`Luar biasa! AI Streak naik menjadi ${state.streak} hari! 🔥`, 'success');
+
+        // Picu perayaan akhir tahun otomatis saat mencapai hari ke-364
+        if (state.streak >= 364 && !state.celebrationShown) {
+          state.celebrationShown = true;
+          saveState();
+          triggerCelebrationModal();
+        }
+      }
+    }
+
+    function renderStreakCard() {
+      const streak = state.streak;
+      document.getElementById('streakCount').textContent = streak;
+
+      const visual = getStreakFlameVisual(streak);
+      const stop1 = document.getElementById('flameStop1');
+      const stop2 = document.getElementById('flameStop2');
+      const glow = document.getElementById('flameGlow');
+      const flameSvg = document.getElementById('streakFlameSvg');
+      const badgeToday = document.getElementById('streakBadgeToday');
+      const statusText = document.getElementById('streakStatusText');
+
+      stop1.setAttribute('stop-color', visual.stop1);
+      stop2.setAttribute('stop-color', visual.stop2);
+      glow.style.background = visual.rainbow
+        ? 'linear-gradient(135deg, #ff2e63, #ffe600, #00f5a0, #00d9f5)'
+        : visual.glow;
+
+      if (visual.rainbow) {
+        flameSvg.classList.add('flame-rainbow-celebration');
+      } else {
+        flameSvg.classList.remove('flame-rainbow-celebration');
+      }
+
+      const todayStr = getTodayDateStr();
+      if (state.lastStreakDate === todayStr) {
+        badgeToday.textContent = 'Tercapai hari ini ✓';
+        badgeToday.className = 'font-semibold text-emerald-600 dark:text-emerald-400';
+        statusText.textContent = 'Konsistensi yang hebat! Pertahankan ritme baikmu esok hari.';
+      } else {
+        badgeToday.textContent = 'Belum tercapai hari ini';
+        badgeToday.className = 'font-semibold text-slate-600 dark:text-slate-300';
+        statusText.textContent = streak === 0
+          ? 'Selesaikan semua kegiatan hari ini untuk menyalakan streak pertamamu!'
+          : 'Tuntaskan seluruh kegiatan hari ini agar streakmu terus bertambah.';
+      }
+    }
+
+    // =========================================================
+    // PROGRES HARIAN & AI COACH INSIGHT
+    // =========================================================
+    function renderProgressAndInsight() {
+      const todayActivities = getTodayActivities();
+      const completedToday = getCompletedIdsToday();
+      const doneCount = todayActivities.filter(a => completedToday.includes(a.id)).length;
+      const totalCount = todayActivities.length;
+      const percent = totalCount === 0 ? 0 : Math.round((doneCount / totalCount) * 100);
+
+      document.getElementById('completedTodayCount').textContent = doneCount;
+      document.getElementById('totalTodayCount').textContent = totalCount;
+      document.getElementById('progressPercentText').textContent = `${percent}%`;
+      document.getElementById('progressBarFill').style.width = `${percent}%`;
+
+      // Pengingat lembut AI Coach
+      const uncompletedIbadah = todayActivities.filter(
+        a => a.category === 'Ibadah' && !completedToday.includes(a.id)
+      );
+
+      let insight = '';
+      if (totalCount === 0) {
+        insight = `Belum ada kegiatan yang dijadwalkan hari ini. Tambahkan target kecil agar hari ini tetap bermakna, ${state.userName}!`;
+      } else if (percent === 100) {
+        insight = `Sempurna 100%! Semua target hari ini telah kamu tuntaskan. Istirahat yang cukup dan berbangga atas usahamu, ${state.userName}!`;
+      } else if (uncompletedIbadah.length > 0 && percent >= 40) {
+        insight = `Progresmu sudah ${percent}%. Pengingat lembut: kegiatan kategori Ibadah (${uncompletedIbadah[0].name}) belum dicentang. Sempatkan sejenak ya!`;
+      } else if (uncompletedIbadah.length > 0 && percent === 0) {
+        insight = `Awali hari dengan penuh keberkahan, ${state.userName}. Jangan lupa menunaikan kegiatan Ibadah agar hatimu tenang dalam mengejar resolusi 2027.`;
+      } else if (percent >= 50) {
+        insight = `Sudah lebih dari setengah jalan (${percent}%)! Tinggal ${totalCount - doneCount} kegiatan lagi untuk mengamankan streak hari ini.`;
+      } else {
+        insight = `Langkah kecil hari ini adalah fondasi besar di akhir 2027. Yuk mulai selesaikan satu per satu kegiatanmu!`;
+      }
+
+      document.getElementById('aiInsightText').textContent = insight;
+    }
+
+    // =========================================================
+    // RENDER HEADER, FILTER, & DAFTAR KEGIATAN
+    // =========================================================
+    function renderHeader() {
+      document.getElementById('greetingText').textContent = `Halo, ${state.userName}!`;
+      document.getElementById('resolutionTitle').textContent = state.resolutionTitle;
+      document.getElementById('todayDateText').textContent = formatIndonesianDate();
+    }
+
+    function renderFilters() {
+      // Filter Hari
+      const dayBar = document.getElementById('dayFilterBar');
+      const dayButtons = [
+        { key: 'today', label: 'Hari Ini' },
+        ...DAYS_LIST.map(d => ({ key: String(d.id), label: d.full })),
+      ];
+
+      dayBar.innerHTML = dayButtons.map(btn => {
+        const active = String(activeDayFilter) === btn.key;
+        return `
+          <button
+            type="button"
+            onclick="setDayFilter('${btn.key}')"
+            class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border ${
+              active
+                ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white shadow-sm'
+                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+            }"
+          >
+            ${btn.label}
+          </button>
+        `;
+      }).join('');
+
+      // Filter Kategori
+      const catBar = document.getElementById('categoryFilterBar');
+      const categories = ['Semua', ...Object.keys(CATEGORY_META)];
+
+      catBar.innerHTML = categories.map(cat => {
+        const active = activeCategoryFilter === cat;
+        const icon = cat === 'Semua' ? '📌' : CATEGORY_META[cat].icon;
+        return `
+          <button
+            type="button"
+            onclick="setCategoryFilter('${cat}')"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition border ${
+              active
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                : 'bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+            }"
+          >
+            <span>${icon}</span>
+            <span>${cat}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setDayFilter(dayKey) {
+      activeDayFilter = dayKey;
+      renderFilters();
+      renderActivities();
+    }
+
+    function setCategoryFilter(cat) {
+      activeCategoryFilter = cat;
+      renderFilters();
+      renderActivities();
+    }
+
+    function formatDaysLabel(dayIds) {
+      if (dayIds.length === 7) return 'Setiap Hari';
+      return DAYS_LIST.filter(d => dayIds.includes(d.id)).map(d => d.short).join(', ');
+    }
+
+    function renderActivities() {
+      const container = document.getElementById('activitiesContainer');
+      const emptyState = document.getElementById('emptyState');
+      const completedToday = getCompletedIdsToday();
+      const targetDayId = activeDayFilter === 'today' ? getTodayDayId() : Number(activeDayFilter);
+      const isViewingToday = targetDayId === getTodayDayId();
+
+      const filtered = state.activities.filter(act => {
+        const matchDay = act.days.includes(targetDayId);
+        const matchCat = activeCategoryFilter === 'Semua' || act.category === activeCategoryFilter;
+        return matchDay && matchCat;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      container.innerHTML = filtered.map(act => {
+        const isDone = completedToday.includes(act.id);
+        const meta = CATEGORY_META[act.category] || CATEGORY_META['Lainnya'];
+        const accentColor = act.color || '#6366f1';
+
+        return `
+          <article
+            class="group relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition p-5 flex flex-col justify-between gap-4 theme-transition"
+            style="border-left: 5px solid ${accentColor};"
+          >
+            <div class="flex items-start gap-3.5">
+              <!-- Checkbox / Tombol Selesai -->
+              <button
+                type="button"
+                onclick="toggleActivityDone('${act.id}')"
+                class="mt-0.5 w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition active:scale-90 ${
+                  isDone && isViewingToday
+                    ? 'text-white border-transparent shadow-sm'
+                    : 'border-slate-300 dark:border-slate-600 hover:border-indigo-500 bg-transparent'
+                }"
+                style="${isDone && isViewingToday ? `background-color: ${accentColor};` : ''}"
+                title="${isViewingToday ? 'Tandai selesai hari ini' : 'Hanya bisa dicentang untuk jadwal hari ini'}"
+              >
+                ${isDone && isViewingToday ? `
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+                  </svg>
+                ` : ''}
+              </button>
+
+              <!-- Info Kegiatan -->
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${meta.badge}">
+                    <span>${meta.icon}</span>
+                    <span>${escapeHtml(act.category)}</span>
+                  </span>
+                  <span class="text-[11px] font-medium text-slate-400 dark:text-slate-500">
+                    ${formatDaysLabel(act.days)}
+                  </span>
+                </div>
+
+                <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug ${isDone && isViewingToday ? 'line-through opacity-60' : ''}">
+                  ${escapeHtml(act.name)}
+                </h3>
+
+                <div class="mt-2.5 space-y-1 text-xs text-slate-600 dark:text-slate-300">
+                  <p class="flex items-center gap-1.5">
+                    <span class="font-semibold text-slate-500 dark:text-slate-400">Kuantitas:</span>
+                    <span>${escapeHtml(act.quantity)}</span>
+                  </p>
+                  <p class="flex items-center gap-1.5">
+                    <span class="font-semibold text-slate-500 dark:text-slate-400">Target 2027:</span>
+                    <span>${escapeHtml(act.target)}</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Baris Bawah: Status & Tombol Edit / Hapus -->
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80">
+              <span class="text-xs font-semibold" style="color: ${isDone && isViewingToday ? accentColor : ''}">
+                ${isViewingToday ? (isDone ? 'Selesai hari ini ✓' : 'Belum selesai') : 'Jadwal mendatang'}
+              </span>
+
+              <div class="flex items-center gap-1">
+                <button
+                  type="button"
+                  onclick="openActivityModal('${act.id}')"
+                  class="p-2 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 transition"
+                  title="Edit Kegiatan"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteActivity('${act.id}')"
+                  class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition"
+                  title="Hapus Kegiatan"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================
+    // AKSI TOGGLE SELESAI, CRUD, & PERSONALISASI
+    // =========================================================
+    function toggleActivityDone(id) {
+      const targetDayId = activeDayFilter === 'today' ? getTodayDayId() : Number(activeDayFilter);
+      if (targetDayId !== getTodayDayId()) {
+        showToast('Checklist hanya dapat diisi untuk kegiatan hari ini.', 'info');
+        return;
+      }
+
+      const todayStr = getTodayDateStr();
+      const list = getCompletedIdsToday();
+      const idx = list.indexOf(id);
+
+      if (idx >= 0) {
+        list.splice(idx, 1);
+      } else {
+        list.push(id);
+      }
+      state.completions[todayStr] = list;
+      saveState();
+
+      checkAndUpdateStreak();
+      renderAll();
+    }
+
+    function deleteActivity(id) {
+      state.activities = state.activities.filter(a => a.id !== id);
+      saveState();
+      showToast('Kegiatan berhasil dihapus.', 'info');
+      renderAll();
+    }
+
+    // Modal Tambah / Edit Kegiatan
+    function renderModalDays() {
+      const container = document.getElementById('daysCheckboxContainer');
+      container.innerHTML = DAYS_LIST.map(day => {
+        const isSelected = selectedModalDays.includes(day.id);
+        return `
+          <button
+            type="button"
+            onclick="toggleModalDay(${day.id})"
+            class="py-2 rounded-xl text-xs font-bold border transition ${
+              isSelected
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+            }"
+          >
+            ${day.short}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleModalDay(dayId) {
+      const idx = selectedModalDays.indexOf(dayId);
+      if (idx >= 0) {
+        selectedModalDays.splice(idx, 1);
+      } else {
+        selectedModalDays.push(dayId);
+      }
+      document.getElementById('daysErrorMsg').classList.add('hidden');
+      renderModalDays();
+    }
+
+    function renderModalColors() {
+      const container = document.getElementById('colorSwatches');
+      container.innerHTML = PRESET_COLORS.map(hex => {
+        const active = selectedModalColor.toLowerCase() === hex.toLowerCase();
+        return `
+          <button
+            type="button"
+            onclick="selectModalColor('${hex}')"
+            class="w-7 h-7 rounded-full border-2 transition ${active ? 'scale-110 border-slate-900 dark:border-white ring-2 ring-indigo-500/30' : 'border-transparent hover:scale-105'}"
+            style="background-color: ${hex};"
+            aria-label="Pilih warna ${hex}"
+          ></button>
+        `;
+      }).join('');
+      document.getElementById('inputColorPicker').value = selectedModalColor;
+    }
+
+    function selectModalColor(hex) {
+      selectedModalColor = hex;
+      renderModalColors();
+    }
+
+    document.getElementById('inputColorPicker').addEventListener('input', (e) => {
+      selectedModalColor = e.target.value;
+      renderModalColors();
+    });
+
+    document.getElementById('btnSelectAllDays').addEventListener('click', () => {
+      selectedModalDays = [0, 1, 2, 3, 4, 5, 6];
+      document.getElementById('daysErrorMsg').classList.add('hidden');
+      renderModalDays();
+    });
+
+    function openActivityModal(editId = null) {
+      const modal = document.getElementById('activityModal');
+      const title = document.getElementById('modalTitle');
+      document.getElementById('daysErrorMsg').classList.add('hidden');
+
+      if (editId) {
+        const act = state.activities.find(a => a.id === editId);
+        if (!act) return;
+        title.textContent = 'Edit Kegiatan Resolusi';
+        document.getElementById('editActivityId').value = act.id;
+        document.getElementById('inputName').value = act.name;
+        document.getElementById('inputQuantity').value = act.quantity;
+        document.getElementById('inputTarget').value = act.target;
+        document.getElementById('inputCategory').value = act.category;
+        selectedModalDays = [...act.days];
+        selectedModalColor = act.color || '#10b981';
+      } else {
+        title.textContent = 'Tambah Kegiatan Resolusi';
+        document.getElementById('activityForm').reset();
+        document.getElementById('editActivityId').value = '';
+        document.getElementById('inputCategory').value = 'Ibadah';
+        selectedModalDays = [0, 1, 2, 3, 4, 5, 6];
+        selectedModalColor = '#10b981';
+      }
+
+      renderModalDays();
+      renderModalColors();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeActivityModal() {
+      const modal = document.getElementById('activityModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('btnOpenAddModal').addEventListener('click', () => openActivityModal());
+    document.getElementById('btnCloseActivityModal').addEventListener('click', closeActivityModal);
+    document.getElementById('btnCancelActivity').addEventListener('click', closeActivityModal);
+
+    document.getElementById('activityForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (selectedModalDays.length === 0) {
+        document.getElementById('daysErrorMsg').classList.remove('hidden');
+        return;
+      }
+
+      const editId = document.getElementById('editActivityId').value;
+      const payload = {
+        name: document.getElementById('inputName').value.trim(),
+        quantity: document.getElementById('inputQuantity').value.trim(),
+        target: document.getElementById('inputTarget').value.trim(),
+        category: document.getElementById('inputCategory').value,
+        days: [...selectedModalDays],
+        color: selectedModalColor,
+      };
+
+      if (editId) {
+        const idx = state.activities.findIndex(a => a.id === editId);
+        if (idx >= 0) {
+          state.activities[idx] = { ...state.activities[idx], ...payload };
+        }
+        showToast('Kegiatan berhasil diperbarui!', 'success');
+      } else {
+        state.activities.unshift({
+          id: 'act-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          ...payload,
+        });
+        showToast('Kegiatan baru berhasil ditambahkan!', 'success');
+      }
+
+      saveState();
+      closeActivityModal();
+      renderAll();
+    });
+
+    // Edit Judul Resolusi langsung (inline)
+    const titleEl = document.getElementById('resolutionTitle');
+    titleEl.addEventListener('blur', () => {
+      const val = titleEl.textContent.trim();
+      state.resolutionTitle = val || 'Resolusi Terbaikku 2027';
+      titleEl.textContent = state.resolutionTitle;
+      saveState();
+    });
+    titleEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        titleEl.blur();
+      }
+    });
+
+    // Edit Nama Pengguna
+    const nameModal = document.getElementById('nameModal');
+    document.getElementById('btnEditName').addEventListener('click', () => {
+      document.getElementById('inputUserName').value = state.userName;
+      nameModal.classList.remove('hidden');
+      nameModal.classList.add('flex');
+      setTimeout(() => document.getElementById('inputUserName').focus(), 50);
+    });
+    document.getElementById('btnCancelName').addEventListener('click', () => {
+      nameModal.classList.add('hidden');
+      nameModal.classList.remove('flex');
+    });
+    document.getElementById('nameForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('inputUserName').value.trim();
+      if (val) {
+        state.userName = val;
+        saveState();
+        renderHeader();
+        renderProgressAndInsight();
+        showToast(`Halo, ${state.userName}!`, 'success');
+      }
+      nameModal.classList.add('hidden');
+      nameModal.classList.remove('flex');
+    });
+
+    // =========================================================
+    // PERAYAAN AKHIR TAHUN 2027 (OTOMATIS SAAT STREAK >= 364)
+    // =========================================================
+    let fireworksAnimId = null;
+
+    function triggerCelebrationModal() {
+      const modal = document.getElementById('celebrationModal');
+      document.getElementById('celebrationHeadline').textContent = `Selamat, ${state.userName}!`;
+      document.getElementById('celebrationMessage').textContent =
+        `Luar biasa! Kamu telah menamatkan perjuangan "${state.resolutionTitle}" di tahun 2027 dengan konsistensi luar biasa. Terus bersinar dan bawa semangat juang ini ke tahun-tahun berikutnya!`;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      startFireworks();
+    }
+
+    document.getElementById('btnCloseCelebration').addEventListener('click', () => {
+      const modal = document.getElementById('celebrationModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (fireworksAnimId) cancelAnimationFrame(fireworksAnimId);
+    });
+
+    function startFireworks() {
+      const canvas = document.getElementById('fireworksCanvas');
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      const particles = [];
+      const colors = ['#ff2e63', '#ff9a00', '#ffe600', '#00f5a0', '#00d9f5', '#a855f7', '#ffffff'];
+
+      function createBurst() {
+        const cx = Math.random() * w * 0.8 + w * 0.1;
+        const cy = Math.random() * h * 0.5 + h * 0.1;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 42; i++) {
+          const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.2;
+          const speed = 1.5 + Math.random() * 4.5;
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color,
+            size: 2 + Math.random() * 2.5,
+          });
+        }
+      }
+
+      let frame = 0;
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        if (frame % 32 === 0) createBurst();
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.04; // gravitasi lembut
+          p.alpha -= 0.014;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        frame++;
+        fireworksAnimId = requestAnimationFrame(loop);
+      }
+      createBurst();
+      loop();
+    }
+
+    // =========================================================
+    // TOAST NOTIFIKASI
+    // =========================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colorClass = type === 'success'
+        ? 'bg-emerald-600 text-white'
+        : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900';
+
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold toast-in ${colorClass}`;
+      el.textContent = message;
+      container.appendChild(el);
+
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3000);
+    }
+
+    // =========================================================
+    // INISIALISASI
+    // =========================================================
+    function renderAll() {
+      renderHeader();
+      renderStreakCard();
+      renderProgressAndInsight();
+      renderFilters();
+      renderActivities();
+    }
+
+    applyTheme();
+    renderAll();
+  </script>
+</body>
+</html>
